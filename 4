@@ -1,0 +1,37 @@
+
+Prompt 4 · The "Your work" widget, KPI row and footer 
+
+MODULE yourwork. Under the hero (6vh gap): ONE glass card, max-width 980px, centred, radius 22px, padding 14px 18px 8px, display:block. All classes prefixed yw-.
+• Header row (flex, bottom border 1px rgba(11,31,58,.07), padding-bottom 12px): a pill-shaped tab track (inline-flex, padding 3px, radius 999px, background rgba(11,31,58,.05)) with three tabs: "Needs you 3", "In flight 3", "Completed 3". Tab: 30px high, padding 0 14px, 12.5px weight 500, colour #3B4E6B. Each count is an 18px pill: Needs you cyan #00AEEF, In flight blue #005EB8, Completed green #1E9E62, all white text; on an inactive tab the In flight and Completed counts turn grey (rgba(11,31,58,.08) on #3B4E6B).
+ACTIVE TAB: a navy-ink pill (#0B1F3A, shadow 0 4px 12px rgba(11,31,58,.22)) that SLIDES between tabs (.35s) behind a WHITE label and count. If the slider can't be measured yet (width 0 before layout), paint the navy background on the active tab itself so the label is never invisible.
+On the right of the header: a link "See all" (12.5px blue) whose label follows the tab: "See all" / "Open Workspace" / "All outputs"; it opens the Workspace filtered to that tab.
+Tabs are a proper tablist: arrow keys move and wrap, aria-selected, only the active panel is visible.
+The list sits full width UNDER the header (never beside it). Rows: flex, padding 12px 8px, radius 12px, hover white .75 with a soft shadow and a 2px slide right. Each row: a 30px rounded icon tile, then title (13.5px 500 ink, one line, ellipsis), subtitle (11.5px muted), then the right side.
+Needs you rows (sorted most overdue first): a cyan flag line (11.5px blue) and on the right an SLA chip over a dark "Review →" pill (26px, ink, turns to the blue gradient on row hover). SLA chips (22px, 10.5px 500): overdue = white text on gradient 135deg #00395D, #005EB8 55%, #00AEEF with a spinning ring icon and a cyan pulse ("+2d overdue"); due today = cyan tint ("Due today"); later = blue tint. Overdue rows get the same gradient on their icon tile.
+1. Madison Air S-1: confirm the issuer profile · Company & upload · step 2 of 5 · 4 documents in, profile to confirm · flag "Unblocks peer selection and the Business Overview draft" · +2d overdue · Confirm
+2. LivaNova x Elliott: approve the Pre-letter review · Defence run · stage 7 of 9 · 10 decisions made · flag "The letter to the Board drafts as soon as you approve" · +1d overdue · Review
+3. Anthropic S-1: certify sources and generate · Generate · step 4 of 5 · sources ready for your sign-off · flag "Four cited sections in about five minutes once you certify" · Due today · Certify
+In flight rows: a 3px progress bar (blue-to-cyan) that creeps forward every 6s, and an ETA ("4 min").
+INNIO S-1: risk factor review · Review & export · Legal is reviewing Risk Factors · 2 comments (76%, 15 min)
+LivaNova: peer pre-read · Peers · 18 peers from your decks, by segment (41%, 4 min)
+Helios Energy: client briefing · Briefing v2 · working copy in Workspace (48%, 5 min)
+Completed rows (newest first), green icon tiles whose check mark draws itself, "+38 h saved" style green pills:
+Forgent Power Solutions: S-1 ready to file · 4 sections · 1,412 citations · with Rob Stowe for Group Head approval · 95 min ago · +38 h saved
+Meridian Logistics: defence package delivered · All 9 stages approved · Letter to the Board + Pre-Letter Summary · 15 h ago · +22 h saved
+Northbridge: defence brief v3 · Shared with Marcus Webb · Shareholder Advisory · 2 days ago · +6 h saved
+The first time Completed opens (once per session): a green banner "3 outputs delivered this week · 66 hours back" with a confetti burst (14 small blue/cyan/green squares flying out over 1.2s) and a shimmer across the first row.
+Clicking a row opens it (wire this to B1.openDraft(id) later; for now open the matching view).
+KPI row under the card: same 980px width, 4 glass tiles (radius 18px, padding 14px 18px), 16px gap.
+Big value 24px weight 400 with a 12.5px blue unit; label 11.5px #20365A; a tiny visual and a 10.5px footnote:
+31.5 h · Hours back this week · 7 mini bars growing · "7 runs × 4.5 h"
+≈4.2 days · Analyst days returned · 5 small squares, 4 full and one 20% · "31.5 h ÷ 7.5 h"
+100 % · Figures traced to source · a green glowing line · "1,284 / 1,284 cited"
+5 min · Median IPO draft run · a 4px cyan dot vs a 62px grey bar · "5 min vs ~2 days"
+Hovering a tile shows a white popover above it with "How:" and the method (for example "7 agent runs this week × about 4.5 h of manual drafting each, net of your review."). Clicking asks Orion (later).
+Footer, 30px below, 11.5px muted: [Ctrl K] Search and jump · [/] Ask · [W] Workspace · [T] Orion, then "Demo data · hours saved are estimates against a manual baseline · hover a number to see how it is counted" (10.5px, 60% opacity).
+Check:
+• The tabs sit on top and the list is full width under them.
+• The active tab is a navy pill with a white label, and it slides when you click another tab.
+• Arrow keys switch tabs.
+• Completed bursts once.
+• There's no empty space beside the list.
