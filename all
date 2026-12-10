@@ -1,0 +1,189 @@
+
+Prompt 3 · Home hero: greeting, composer, routing, reasoning trace
+
+MODULE home-hero. Home page: padding 96px 372px 28px 16px (room for a signals feed on the right later), content max-width 1100px centred, text centred.
+1. A 118px canvas slot for Orion (id "heroOrb"; leave it empty for now) and under it the label "ORION · TAP FOR YOUR BRIEFING" (10.5px, letter-spacing .18em, muted).
+2. The date: "Thursday 10 December" style, uppercase, 10.5px, letter-spacing .34em, colour #6A7C98.
+3. The greeting h1: "Good morning, Ankur." (morning/afternoon/evening by the clock), font-size clamp(30px,3.2vw,48px), weight 400, letter-spacing -.025em, ink. "Ankur" is gradient text (100deg #005EB8, #00AEEF 60%, #005EB8, background-size 200%, sheen animation 8s) with the anti-clip padding.
+4. Summary line, 15px, #3B4E6B: "3 things need you. 3 agents are working for you. 31.5 hours back this week." with "3 things need you." and "31.5 hours" in 500 ink. Numbers count up from 0 over 1.6s (ease-out cubic).
+5. The composer, 620px wide, 28px below: a glass2 input bar (radius 23px, padding 5px 5px 5px 18px) with a spark icon, the input (15px), a mic button and a round send button (36px, blue gradient, arrow-up icon). Its border is an animated conic gradient ring (blue, cyan, light cyan) 1.5px wide that rotates every 6s at 60% opacity, and at full opacity with a 30px blurred glow behind it while focused.
+Rotating watermark inside the empty input: "Try " (the word "Try" lighter), changing every 5s with a fade/slide, Tab accepts it. Prompts: "Draft an S-1 for Madison Air", "Open my LivaNova defence run", "Who are the closest listed peers to INNIO?", "Summarise overnight 13D filings for my clients", "Start an IPO prospectus for Anthropic", "What changed in the Helios briefing since R1?", "Show me Apple's EV/EBITDA against its peers", "Prep me for my 10:30 LivaNova call", "Fetch the latest EDGAR filings for Forgent", "What is the stock price today for Google?".
+6. Send (Enter or the button): show "Routing to …" above the bar (11.5px, blue, spark icon) and a reasoning trace card under it (glass2, 560px, radius 16px). Its 5 lines appear one by one every 240ms, each with a green check, a 62px blue label and the value:
+Understood "" / Intent <Activism defence | IPO prospectus drafting | Research question> / Context <client names found in the text, or "No deal named · general research">, " · deal workspace found" / Agent  · confidence 93-97% (88% for chat) / Sources <FactSet · EDGAR · 13D/13F · Barclays web search for activism; Deal documents · EDGAR · FactSet for IPO>.
+After 1.75s open the agent. Routing: activism if the text matches activis|elliott|defen[cs]e|proxy|vulnerab|campaign|starboard|trian|13d; IPO if it matches ipo|prospectus|s-1|rfp|listing|equity story|use of proceeds|risk factors; otherwise BankerOne chat with the question prefilled. Client matching is space-insensitive ("MadisonAir" matches Madison Air). Known clients: LivaNova, Anthropic, Madison Air, INNIO, Forgent Power Solutions, Helios Energy, Meridian Logistics, Northbridge, Elliott.
+7. Four chips under the composer (30px, 11.5px, glass, icon 14px): "Draft an IPO prospectus" (prefills "Draft the IPO prospectus sections for "), "Activism defence brief" ("Create an activism defence brief for "), "Peer research" and "FactSet price", the last two with a tiny cyan "CHAT" tag. Clicking a chip prefills the composer and puts the cursor at the end; it does not send.
+8. Key "/" focuses the composer from anywhere.
+All hero parts fade and rise in after body.ready, staggered .2s to .95s.
+Check:
+• Type "Start the LivaNova defence against Elliott" and press Enter; five trace lines appear, then the Activism view opens.
+
+Prompt 5 · Pinned Signals feed
+
+MODULE signals. A glass panel pinned on the right: fixed, right 24px, top 96px, bottom 20px, width 320px, radius 22px; hidden in agent mode (slides out) and below 1100px wide.
+Header: a 32px navy-to-blue pin tile, "Signals for your clients" (13.5px 500) / "Pinned · from your agents and data sources" (11.5px muted), and a blinking "LIVE" (10.5px, blue, cyan dot). Filter pills: All / Market / Internal with counts (active = ink pill, white text).
+Each signal: a pill (MARKET = cyan outline; INTERNAL = white on navy gradient), the client name, a 24px round Listen button (vol icon), the age ("Just now", "14 min ago", "2 h ago"), the text (12.5px, bold parts in blue), the source (10.5px muted), a coloured 3px left bar (cyan market, navy internal), and "Open →" on hover.
+The newest has a "NEW" badge and a cyan-tinted background. Every 9 seconds the oldest signal moves to the top as "Just now" with NEW, a soft chime and a lightning strike towards the feed (B1.zap). Clicking a signal opens the draft it belongs to. Listen reads it aloud (wire to B1.say later).
+Signals (text · source · type · minutes ago · opens):
+1. **Anthropic adjusted EBITDA turned positive** in Q3, two quarters ahead of plan: a stronger opening for the S-1 equity story. · FactSet · company update · market · 2 · Anthropic S-1
+2. Forgent S-1 is **ready to file**. Awaiting Group Head approval from **Rob Stowe**. · Barclays · ECM approvals queue · internal · 6 · Forgent output
+3. **LivaNova trades at 16.7x** EV/EBITDA against **23.3x** for high-growth medtech peers: the gap an activist would target. · FactSet · as of 27 Nov 2026 · market · 14 · LivaNova defence
+4. **Sarah Klein (Legal)** left 2 comments on INNIO Risk Factors: gas price exposure and emissions rules. · Barclays · INNIO deal team · internal · 27 · INNIO S-1
+5. Data center cooling is forecast to reach **$16.87bn by 2028**: the fastest-growing niche in the Madison Air story. · Omdia · via IPO Prospectus Agent · market · 45 · Madison Air S-1
+6. **Priya Raman** is waiting on your Anthropic syndicate roles: **2 days**. · Barclays · Syndicate desk · internal · 70 · Anthropic S-1
+7. Helios Energy: **2 activist stakes** disclosed in utility peers this quarter. Defence readiness worth a call. · 13D / 13F filings · Activism Agent · market · 120 · Helios briefing
+8. The Takeover Code applies to LivaNova until **3 Feb 2027**. Its nomination window runs **10 Feb to 12 Mar**. · Proxy, Articles, Takeover Panel · market · 190 · LivaNova defence
+Footer line: "Market news for your clients · internal Barclays tasks · click to open" (10.5px muted).
+Check:
+• 8 signals show, and the filters count 5 Market and 3 Internal.
+• A new arrival every 9 seconds strikes lightning towards the feed.
+• Exactly one NEW badge at a time.
+
+Prompt 6 · Orion: the avatar, voice, sound, nudge and header dock
+
+MODULE orion-core.
+1. AVATAR. A canvas "Orb" component, sizes 118 (hero), 42 (header dock), 300 (briefing), 30 (panel). Draw at device pixel ratio. A navy glass marble (radius 40% of size; radial gradient from (36%,31%): #0067B5, #00395D at 55%, #001A30) with a cyan core glow, and inside it a rotating constellation sphere: Fibonacci points (110 points small, 210 medium, 300 large), each joined to its 2 nearest neighbours by thin light-cyan lines (front lines brighter), front points white and larger, back points faint blue. A white specular highlight top-left and a thin light rim. States (B1.orion.state):
+idle (slow spin), speak (rings pulse outwards every .5s, latitude ripples on the sphere driven by an amplitude that bounces with speech), listen (sphere contracts and shimmers, a pulsing cyan ring outside), think (fast spin and 3 bright comets orbiting). One requestAnimationFrame loop draws all orbs.
+Put the 118px orb in the hero slot (drop-shadow 0 16px 30px rgba(0,57,93,.32)); clicking it plays the briefing (next prompt). Key O does the same.
+2. SOUND, synthesised with Web Audio (no files): chime(freq, vol) = three sine partials (x1, x2.01, x3.03) with a fast attack and 1.3s decay; whoosh() = filtered noise sweeping 260 to 2800Hz over .5s. Unlock the audio context on the first pointerdown. The top-bar sound button and key M toggle it (localStorage "b1-snd").
+3. VOICE: B1.say(text, {onword, onend}) with speechSynthesis. Choose a natural US female voice: rank voices by (not en-US +200) + (male name +400) + (not Natural/Online/Neural +100, "Google US English" +20) + position in [Ava, Jenny, Aria, Emma, Michelle, Ana, Google US English, Samantha, Allison, Zira] (missing +40); lowest wins. Rate .98, pitch 1.03. Save a chosen voice in localStorage "b1-voice". Before speaking, rewrite text: "$310bn" to "310 billion dollars", "$199m" to "199 million dollars", "16.7x" to "16.7 times", "x" to "and", "EV/EBITDA" to "E V to EBITDA". While speaking set orion.state = 'speak' and fire onword for karaoke captions (use boundary events, or a timer at ~0.36s per word if boundaries don't arrive). If there is no speechSynthesis or sound is off, run captions only on the timer. B1.hush() stops speech.
+4. NUDGE: 2.4s after the home appears, a glass2 speech bubble (300px, radius 18px 18px 18px 6px) slides in to the right of the hero orb: "ORION · your AI chief of staff" then "Morning, Ankur. I've prepared your 60-second briefing: your day, what needs you, and one signal for LivaNova." with three buttons: Play briefing (blue gradient pill), Talk to Orion, Later (toast "Your briefing is one tap away: click Orion, or press O."). The orb rings once and a soft chime plays.
+5. HEADER DOCK: the 42px orb lives in the top bar on every view, with a slowly expanding cyan ring around it. Clicking it (or key T) toggles the Orion panel (built later). When an agent view opens, a tip bubble (310px, under the dock) shows for 7.5s with Listen and Dismiss buttons:
+ipo "Anthropic · Simulated IPO RFP. Five steps: New deal, Company & upload, Peers, Generate, Review & export. Your journey and Outputs are in the left rail."
+activism "LivaNova x Elliott. Nine stages from Kick-off to Final checks. I stop for you at Set-up review, Pre-letter review and Final review, and you can ask a question at any gate."
+deals "Your workspace. Two drafts are overdue; the Forgent S-1 is waiting on Rob Stowe."
+catalog "Every agent you can use. The IPO agent drafts four prospectus sections in about five minutes."
+chat "Ask me anything: prices, peers, filings. I'll pick the right sources."
+Play the whoosh on every agent open. While Orion speaks or thinks, raise B1.energy towards 1 (the constellation gets livelier) and let it fall back after.
+
+Prompt 7 · The 60-second briefing "video" and the agentic run
+
+MODULE briefing. A full-screen overlay (backdrop rgba(225,234,247,.5), blur 16px) holding a cinematic stage: 1080x610 max, radius 30px, background radial-gradient(120% 90% at 20% 30%, #0A4F8C, #00395D 45%, #001F38), light text #EAF6FF, a slow diagonal sheen sweeping across every 7s. Grid: left column 380px with the 300px orb, "Orion" (22px) and a blinking "SPEAKING" state; right column with a badge "GENERATED FOR YOU AT 07:00 · 14 SOURCES · 4 AGENTS", the chapter name (11.5px, letter-spacing .26em, light cyan #8FD6FF) and an animated visual. Across the bottom: karaoke captions (21px, words light up as spoken, 34% opacity before) and a control bar: big play/pause (44px, cyan-to-blue gradient, glow), a 5-segment chapter scrubber (4px bars that fill cyan as each chapter plays; click to jump; arrow keys), a voice label "Voice: Ava (Natural)" (click cycles voices), CC toggle, mute, close. Space pauses, Esc or a backdrop click closes, other shortcuts are blocked while open.
+Chapters and lines (Orion speaks each line, captions follow):
+1 Your day: "Good morning, Ankur. Here is your day, in under a minute." / "You have three meetings. The one that matters most is LivaNova, at 10:30." Visual: 3 meeting rows (time in 20px light cyan; first row glows): 10:30 LivaNova x Elliott: defence run (Kick-off to Letter to the Board · you approve at 3 review gates); 14:00 Anthropic: syndicate call (Priya Raman · RFP response due Friday); 16:30 Anthropic: IPO RFP draft review (4 sections · one market-size conflict to resolve).
+2 Needs you: "Three things need you. The LivaNova defence run is waiting at the Pre-letter review." / "Madison Air needs its issuer profile confirmed, and the Anthropic sources are ready for your sign-off." Visual: the 3 Needs you rows appearing one by one.
+3 Overnight: "Overnight, four agents worked for you. They checked 1,284 citations and gave you back 31.5 hours this week." Visual: 3 tiles with big counting numbers (46px weight 300): 4 agents worked overnight / 1,284 citations checked / 31.5 hours back this week.
+4 Signal: "One signal for your client. LivaNova trades at 16.7 times EBITDA, against 23.3 for its peers." / "That 28 percent gap is exactly what an activist targets." Visual: two 34px bars that grow: LivaNova · EV/EBITDA 16.7x (blue-to-cyan, glowing, 72% wide) and High-growth medtech peers 23.3x (grey-blue, 100%), and a cyan outlined chip with a bolt "28% discount: the gap an activist targets".
+5 First move: "My suggestion: let me prep you for 10:30, then start the LivaNova run." Visual: a glowing cyan pill "Start the LivaNova run >" (pulsing), a larger glass button "⚡ Let Orion prep me for 10:30 / 5 steps · 3 agents · you approve before anything is sent", and a quiet "Draft my talking points myself".
+AGENTIC RUN (from that button): the visual becomes a plan: "✦ Plan Prep you for LivaNova x Elliott at 10:30 · 5 steps · 3 agents", then 4 steps that run one after another (1.5s each; a spinning cyan ring, then a green dot and the result in light cyan; a chime per step; orb in think state):
+Activism Agent · Refresh Elliott's position from 13D and 13F filings → Elliott holds 4.9%; no new filing since 2 Dec
+FactSet · Re-run LivaNova vs high-growth medtech multiples → 16.7x vs 23.3x EV/EBITDA, gap unchanged at 28%
+Barclays web search · Scan overnight news and activist commentary → 2 relevant articles; no new public demands
+Activism Agent · Draft five talking points for the CFO → Ready: 5 points, every claim cited
+then a HUMAN APPROVAL GATE (white blinking dot): "Your approval: send the talking points to the LivaNova deal team?" with "✓ Approve & send" (light cyan gradient pill, dark text) and "Edit first". Orion asks aloud "Your talking points are ready. Shall I send them to the deal team?". Approve: the gate turns green, shows "Sent to the LivaNova deal team · logged to the deal workspace · audit trail kept", Orion says "Done. Sent to the deal team and logged. The LivaNova run is next when you are ready." and a "Start the LivaNova run ->" button appears (closes the briefing and opens Activism). Edit first closes the briefing and prefills the composer with "Edit my LivaNova talking points: ". Nothing is ever sent without the approval click.
+
+Prompt 8 · Windows, drafts, workspace, save / discard, documents, tear-out
+
+MODULE windows.
+1. WINDOW CHROME. Every agent view gets one 54px title bar on top (white-to-ice gradient, bottom border rgba(0,94,184,.09)): a 32px navy-to-blue icon tile, the name (13.5px 500), a client pill (11.5px, cyan tint), a status line (11.5px muted): stage, step dots (14x4px bars: done blue, current cyan glowing, rest grey) and "✓ Draft saved" (green) or "Not saved yet" (mid blue). Right side buttons (34px, radius 11px, hover blue tint): "✦ Orion" (tinted, toggles Orion), Save, Tear out, Maximise, ✕ Close (hover ink with white ✕).
+2. DRAFT STORE B1.drafts (localStorage "b1-drafts"): seeded with the 9 items from the Your work widget (3 needs, 3 in flight, 3 completed outputs). Each has id, agent (ipo | activism | brief), client, title, status (needs | wip | done), kind (flow | doc | out), stage label, step and total, SLA (waited days and SLA days) and agent state (IPO: step index and answers; Activism: stage index and mode "gate" or "work"). User saves overlay the seed; deleting a seeded item remembers the deletion. needs() sorts most overdue first, flight() newest saved first, done() newest first. "Reset demo data" restores the seed. Home's widget and counts render from the store (3 rows per tab, then "+N more in Workspace").
+3. OPENING WORK: B1.openDraft(id) flows open their agent and RESTORE the exact place: show a busy overlay over the pane (pulsing navy orb, "Orion is restoring your Madison Air S-1…", stage name), then mount the agent at the saved step/stage. Outputs and briefings open the document viewer.
+4. CLOSING WITH WORK IN PROGRESS: ✕ (or Esc, or Home, or another agent) on a view with unsaved changes opens a modal: save icon tile, "Save your Madison Air S-1?", "You're at Peers, step 3 of 5. Save it to Workspace and pick up exactly here, or discard it." with step dots and three buttons: "✓ Save draft" (primary), "Discard", "Keep working" (right). Enter saves, Esc keeps working. Save shows a toast and the item appears in Workspace with a cyan "JUST SAVED" ring and in the In flight tab as "Saved".
+5. WORKSPACE (view deals): title "Workspace" (24px 400 navy), the line "Every draft you saved, what needs you, and your finished outputs. Close any agent with ✕ and choose Save to keep your place.", links "Reset demo data", filter pills All / Needs you / In progress / Completed with counts (active = blue gradient), and a grid of cards (min 290px): icon tile (IPO navy-blue, Activism blue-cyan, briefing grey-blue, done green), CLIENT in small caps, title (15px 500), SLA chip or "✓ Done", a stage pill + step dots + "Saved 2 h ago", and actions "Resume" / "Open" (ink pill, blue gradient on hover) and a trash button.
+6. DOCUMENT VIEWER: a 940x700 modal with the same chrome bar and ✕; title (24px), subtitle, 4 KPI tiles (for Forgent: 4 sections · 1,412 citations · 38 h saved · 6 min run), an approval flow (green dots joined by green lines; the pending step is a white dot with a pulsing blue ring: "Drafted ✓ · Legal ✓ · Deal team ✓ · Group Head: Rob Stowe (pending)"), section cards with cited text (superscript blue citation numbers), and actions "Ask Orion to chase Rob Stowe" / "Download". The Helios briefing opens here as "Helios Energy: client briefing v2 · working copy" with "What changed since R1" bullets; the Meridian and Northbridge outputs show their Letter to the Board / brief sections.
+7. TEAR OUT: the Tear button lifts the current agent into a floating window (780x580, radius 20px, deep shadow, resizable, drag by its bar, double-click or Maximise to fill the pane area, click to bring to front with a cyan outline). Move the live agent DOM into it (state is kept), and return the main pane to home so the banker can multitask. A torn window's ✕ runs the same save prompt. Several can be open.
+Check:
+• Open Madison Air from Home -> Needs you: it opens at Step 2 with the profile already filled.
+• Change something in an agent and press ✕: the Save dialog appears; Save adds it to Workspace; reopen restores that exact step.
+• Tear out an agent and open another one behind it.
+
+Prompt 9 · IPO Prospectus Agent (scripted demo)
+
+MODULE agent-ipo. B1.agents.ipo.mount(container, draft) renders the IPO Prospectus Agent inside the pane and returns {summary(), snapshot(), dirty}. Clean white app look, the same palette, 13.5px body.
+Layout: a 260px LEFT RAIL with tabs "Progress" and "Outputs". Progress = "Your journey": 5 steps as a vertical timeline (done = blue check, current = cyan glowing dot, future = grey): 1 New deal, 2 Company & upload, 3 Peers, 4 Generate, 5 Review & export. Outputs = the 4 sections with status (Not started / Drafting / Ready ~25 pages) and a document drawer that opens a section. Main area on the right with a sticky footer "Back" / primary "Continue ->".
+The issuer comes from the draft or from the composer ("Draft IPO prospectus for Tesla" starts a NEW deal for Tesla; "for MadisonAir" RESUMES the saved Madison Air draft). Profiles:
+Anthropic: Anthropic, PBC · anthropic.com · Software · AI platforms · San Francisco, CA · "AI safety and research company; builds the Claude family of AI models." · Annualized revenue reached $9.0bn in June 2026, up from $1.0bn at the start of 2025 (CIM p. 12).
+Madison Air: Madison Air Corp. · madisonair.com · Industrials · HVAC and air quality · Madison, WI · "Designs air movement, filtration and data center cooling systems." · Data center cooling forecast to reach $16.87bn by 2028 (Omdia).
+INNIO: INNIO Group Holding GmbH · innio.com · Energy · Gas engines and power systems · Jenbach, Austria.
+Any other issuer: the name typed, "To confirm" fields.
+Step 1 New deal: issuer, deal type "Simulated IPO RFP", jurisdiction United States (UK off), the 4 sections ticked: Business Overview (~25 pages), Economic Environment (~8), Risk Factors (~30), Use of Proceeds (~2).
+Step 2 Company & upload: the profile card (legal name, website, sector, HQ, about) with "Confirm profile"; 4 uploaded files with type badges: <issuer>_CIM_2026.pdf 14.2 MB · 128 pages, Investor_Presentation_2026.pptx 8.4 MB · 32 slides, Founder_Letter.pdf 1.1 MB · 4 pages, Financial_Model.xlsx 3.8 MB · 12 sheets; connected sources FactSet, SEC EDGAR, AskMara, Omdia.
+Step 3 Peers: a table tiered PRIMARY / SECONDARY with include toggles (Primary drive valuation, Secondary are context): NVIDIA NVDA $3.4T $130B +94% 22.0x; Microsoft MSFT $3.2T $254B +16% 12.6x; Alphabet GOOGL $2.1T $350B +14% 6.0x; Meta Platforms META $1.5T $170B +22% 8.8x; Amazon AMZN $2.0T $620B +12% 3.2x; Broadcom AVGO $780B $54B +44% 16.0x (all Primary, selected); Oracle ORCL $480B +9% 8.5x; Palantir PLTR $210B +30% 60.0x (Primary, off); Salesforce CRM, ServiceNow NOW, Snowflake SNOW, Datadog DDOG (Secondary, off).
+Step 4 Generate: a "I certify these sources" checkbox enables "Generate". Generation animates the 4 sections one after another (progress bars, live "Drafting Business Overview… 128 pages read" lines, about 8 seconds in total) and finishes with "Generated in 4m 32s". Midway, a CONFLICT card stops for the banker: "Market size: the sources disagree." Option A "$310bn by 2030, including services · market report p. 18" (Recommended), option B "$280bn by 2030, software only · investor presentation slide 11", or type another answer. The choice is cited in the draft.
+Step 5 Review & export: the 4 sections as readable cards with superscript citations (hover shows the source: CIM p. 4, CIM p. 31, market report p. 18, legal review, founder letter p. 2) and for INNIO two legal comments on Risk Factors (Sarah Klein: gas price exposure; emissions rules). "Export" downloads the draft as an .html file built with a Blob. "Exit" returns home.
+summary() returns {agent:'ipo', client, stageLabel, step, total}; snapshot() returns everything needed to restore; dirty becomes true after the first change. Keys inside the agent still work (H, W, T, Ctrl K, Esc).
+
+Prompt 10 · Shareholder Activism Agent (scripted demo)
+
+MODULE agent-activism. B1.agents.activism.mount(container, draft) with the same API as the IPO agent.
+Look: a chat-led agent. LEFT RAIL (260px) with tabs Progress (9 stages as a timeline with "Stage 4 of 9") and Outputs (Letter to the Board, Pre-Letter Summary, Full package; each "Not ready" until produced, then opens in the document viewer). Main column: agent bubbles (white, soft border, radius 16px 16px 16px 6px, a small navy avatar), banker bubbles (blue gradient, right), and DECISION CARDS. Rules for decision cards: the options are always open on the card (no dropdowns), one option is marked "Recommended" (blue tag), the banker clicks one and confirms with a single send (paper-plane) button, and "Other" never opens a second box: it puts the cursor in the one composer at the bottom. Free-text questions need an explicit Submit. Info cards are read-only.
+After each stage a banner: "✓ Stage 3 of 9 completed". At each REVIEW GATE a recap card lists what was decided so far, with "Approve and continue" (primary) and an "Ask a question" badge (opens Orion with the stage context).
+Kick-off greeting: "Morning, Ankur. I've set up the LivaNova x Elliott run in US dollars, as of 27 Nov 2026."
+The 9 stages, 12 decisions (D), 3 info cards (I) and 3 gates:
+1 Kick-off: D "Confirm the mandate" (Confirm and start* / Change the activist / Change the currency); D free text "What do you already know about Elliott's intentions?" (Submit).
+2 Peers: D "18 listed peers from your decks, by segment: cardiac devices, neuromodulation, surgical systems" (Use all 18 peers* / Narrow to the 12 closest / Add peers).
+3 Documents and themes: I "6 documents read: annual report, proxy statement, three earnings call transcripts and Elliott's public letter"; D multi-select themes (Valuation gap*, Capital allocation*, Board refresh, Portfolio simplification).
+4 Source treatment: D estimates (Use broker consensus* / Use company guidance); D "How should I treat Elliott's public letter?" (As a primary source* / As context only). GATE "Set-up review".
+5 Data review: I "Two data issues: a stale share count in one peer file, and a one-off charge that depresses LivaNova's EBITDA"; D "With both fixes LivaNova trades at 16.7x EV/EBITDA against 23.3x for high-growth peers: a 28% discount" (Apply both fixes* / Keep as reported); D "A 4% stake costs about $199m, well below Elliott's usual $1bn-plus target size" (Flag as a low-fit signal* / Ignore).
+6 Thesis and Pre-Letter Summary: D lead thesis (Close the valuation gap through capital allocation* / Refresh the board / Simplify the portfolio); D tone (Constructive* / Firm). Produces the Pre-Letter Summary.
+7 Pre-letter review: GATE "Pre-letter review" over the Pre-Letter Summary.
+8 Letter: D length (Two pages* / Four pages); I "Letter to the Board drafted: 9 claims, every claim cited". Produces the Letter to the Board.
+9 Final checks: D distribution (Deal team only* / Deal team and Legal). GATE "Final review" with "Have a question about the final package?". Produces the Full package. (* = Recommended.)
+Agent typing dots appear for about 0.7s before each agent message. Restore: mount at a saved stage and mode ("gate" = show that stage's gate recap) by fast-forwarding with the recommended answers, no animation.
+summary() returns {agent:'activism', client:'LivaNova', stageLabel, step: stage number, total: 9, gate}.
+Check:
+• Press 2: the greeting and the mandate card show, with the options open and "Recommended" marked.
+• "Other" focuses the bottom box.
+• Run to the Set-up review gate: the banner reads "Stage 4 of 9 completed", and the recap and "Ask a question" are there.
+• Opening LivaNova from Needs you lands on the Pre-letter review gate.
+
+Prompt 11 · Orion conversation panel and the mic
+
+MODULE orion-panel. A 400px glass panel bottom-right (right 20px, top 92px, bottom 20px, radius 26px, white to ice gradient, deep shadow) that slides in. Header: a 30px orb, "Orion" (15px 500 navy) and a status ("Ready", "Listening…", "Speaking"), buttons hands-free (headset icon), speak replies (on by default), voice check, close.
+Log: Orion bubbles (white, left), banker bubbles (blue gradient, right), system lines (small, centred grey), typing dots, chips (28px pills), and cards. Footer: one input "Message Orion, or tap the mic…" with mic and send, and the hint "Press T anywhere to talk to Orion · nothing is sent without your approval".
+Opens with key T, the header dock, the rail button, "Talk to Orion" in the nudge, the chrome "Orion" button and "Ask a question" on gates. Inside an agent it opens with a context line ("You're in the LivaNova defence run, at Data review.").
+Intents (match loosely, answer in 1-3 short sentences, speak the answer if speak replies is on):
+• greetings / thanks → warm reply.
+• "brief me", "briefing" → plays the briefing.
+• "what needs me" → the 3 Needs you items with their SLA chips as clickable rows.
+• "prep me for 10:30" → the 4-step agentic run inline (same steps as the briefing) ending in an approval card.
+• "signals", "market signals", "internal" → the matching signals as rows.
+• "how are hours counted" and the other KPI names → the KPI method (clicking a KPI tile asks this).
+• "save this", "pop this out" → saves the current draft / tears out the window.
+• "what do I do here" → help for the current agent step:
+IPO: "Tell me the issuer, deal type and jurisdiction. I prefill the rest." / "Check the issuer profile I drafted from the documents, then confirm." / "Primary peers set the valuation range; Secondary peers are context. Untick any that don't fit." / "Certify the sources, then I draft all four sections with every figure cited. Resolve the one conflict when I ask." / "Read each section, answer Legal's comments, then export."
+Activism: one line for each of the 9 stages, in the same style.
+• "what changed in the Helios briefing" → 3 bullets and an Open button.
+• "email Rob Stowe to approve the Forgent S-1" (any email or remind request) → an email draft card (To, Subject, body) with "✓ Approve & send" and "Edit". Approve shows "Sent · logged to the deal workspace". Never send without the click.
+• "status of " / "open " → the client's draft with a Resume button.
+• "go home", "open workspace" → navigates.
+• anything else → "I'll hand that to BankerOne chat." and opens chat with the question.
+MIC (composer and panel): SpeechRecognition (en-US, interim results). While listening: a 22-bar animated cyan waveform in the composer, placeholder "Listening…", orb in listen state, interim words appear live in the box; send only on a final result. If unsupported, blocked, offline, silent or busy, show a plain-English toast (for example "I didn't hear anything. Tap the mic and speak, or type." / "Microphone access is blocked. Allow it in the address bar, then tap the mic again."). NEVER type a command on the banker's behalf. Hands-free mode listens again after each spoken answer. Voice check lists the available voices, marks the one in use, flags if it is not a natural voice ("Open this page in Microsoft Edge, online, for the natural voices.") and lets the banker pick one.
+Check:
+• Press T and type "What needs me?": three clickable rows.
+
+Prompt 12 · Command palette, other views and polish
+
+MODULE palette-and-views.
+1. COMMAND PALETTE (Ctrl/Cmd K, or the top-bar pill): backdrop rgba(220,230,245,.45) blur 8px; a 640px glass2 card 16vh from the top with an input "Jump to an agent, deal or action…" (15px) and grouped results (group labels 11.5px small caps): Go to (Home H, IPO Prospectus Agent I, Activism Agent 2, Workspace W, Agent catalog C, BankerOne chat, Settings, Talk to Orion T, Play my briefing O), Drafts (every draft in the store, with its client), Ask (Peer research for…, FactSet stock price for…, Latest SEC filings from EDGAR for… → prefill the composer). Type to filter, arrows move, Enter runs the top hit, Esc closes.
+2. AGENT CATALOG view: a grid of agent cards (IPO Prospectus Agent "Draft four prospectus sections in about five minutes, every figure cited"; Shareholder Activism Agent "Nine-stage defence run to a letter to the Board"; and two "Coming soon" cards: Pitch Book Agent, Earnings Prep Agent) with Open buttons.
+3. BANKERONE CHAT view: a simple chat with the prefilled question from the composer (not sent until Enter) and a canned, cited answer for price / peers / filings questions ("Here's what I found…" with 3 bullet points and source chips FactSet, EDGAR).
+4. SETTINGS view: background, sound, voice picker, "Reset demo data", connected sources list (FactSet, SEC EDGAR, AskMara, Barclays web search) with green "Connected" pills.
+5. POLISH: every view's ✕ goes home (with the save prompt if needed); the top-bar live indicator hides in agent mode; counts in the widget, tabs and workspace always agree with the store; no console errors; all text on the 7-step scale; nothing purple; widths 1366 and 1920 both look balanced (the signals feed hides below 1100px and the home padding shrinks).
+Check:
+• Ctrl K, type "work", Enter: the workspace opens.
+• Every rail button, chip and row goes somewhere.
+• Nothing logs an error in the console (F12).
+
+
+Prompt 13 · Built-in self-test
+
+MODULE selftest. When the address ends with #selftest, wait for the intro to finish, then run an automated checklist and show the result in a panel bottom-left (glass2, 380px, scrollable): "Self-test: N passed, M failed" and one line per check (green tick or the failure reason). Also print it with console.table. It must reset demo data first and restore it after. Use short waits (setTimeout promises), not real time for speech (set B1.fast = true to cut every animation and speech timer to 3% and use captions instead of voice).
+Checks:
+• no uncaught errors since load (count window error events);
+• body.ready set within 3s; the hero, composer, widget, KPI row, feed all visible;
+• widget: card display is block, header is its first child, the list is below the header (its top > header bottom), exactly 3 tabs; the active tab's computed colour is white AND either its background or the slider is ink rgb(11, 31, 58) and the slider overlaps the active tab; inactive tabs are not white; clicking each tab shows only its panel and updates the "See all" label; ArrowRight from completed wraps to Needs you;
+• needs order: +2d overdue, +1d overdue, Due today;
+• every widget row opens the right view or the document viewer, then return home;
+• composer: "Start the LivaNova defence against Elliott" -> activism; "Draft IPO prospectus for MadisonAir" -> ipo with the Madison Air draft; "stock price for Google" -> chat; the trace shows 5 lines;
+• palette: Ctrl K opens, "work" + Enter -> Workspace; Esc closes;
+• keys 1, 2, W, C, H, T, O, B, M, / do their jobs and are ignored while typing in an input;
+• feed: 8 signals, Market 5 / Internal 3, one NEW, a new arrival moves the last to the top;
+• briefing: opens with 5 chapters, Space pauses, chapter jump works, the run reaches the approval gate, approve shows the sent line, Esc closes;
+• Orion: "What needs me?" lists 3; the email request makes a draft card and nothing is "sent" before Approve;
+• IPO: new deal for "Test Co", walk all 5 steps, conflict resolves, Outputs shows 4 Ready sections;
+• Activism: answer with recommended options to the set-up review gate; the banner says "Stage 4 of 9 completed"; resume of the LivaNova draft lands on the Pre-letter review gate;
+• save / discard: open IPO, change a step, ✕ shows the modal, Enter saves, Workspace shows "Just saved", Resume restores the step; Discard leaves saved drafts untouched;
+• tear-out creates a floating window and the main pane returns home;
+• colour guard: for every element, every computed colour (color, background-color, border colours, and rgb() values inside background-image and box-shadow) has no hue in 219.5-335 deg with saturation > .2 and lightness .1-.975, and no red/orange (hue 0-40 or 340-360 with saturation > .35);
+• type guard: every visible text element's computed font-size is in {10.5, 11.5, 12.5, 13.5, 15, 18, 24}px, except the display list (hero h1, brand wordmark, intro, briefing stage); font-weight 700 only at 11.5px or smaller;
+• the greeting's gradient name is not clipped (its box is wider than its text by the padding).
