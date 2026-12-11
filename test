@@ -1,0 +1,112 @@
+## 1. Cleaner homepage
+
+Simplify the homepage so Orion and the urgent items stand out.
+
+Show on the homepage only:
+1. Orion orb, greeting and ask bar, centred.
+2. ONE "Needs you" widget with two tabs: "Needs you" | "Done" (merge the current Needs you and Completed).
+   Show the top 2–3 items with their SLA rings.
+3. One compact KPI line (e.g. "31.5 h saved · 7 runs"). Clicking it opens the full KPI panel.
+
+Move Workspace, full KPIs, Briefing and the shortcut footer into a minimal bottom dock.
+Each dock item opens as an overlay panel. Orion can also open them by command
+(e.g. "show my workspace").
+
+Show the "3 things need you" message only once on the page. Use generous whitespace.
+Do not change panel content, only where it lives.
+
+Acceptance: the homepage fits one screen with no scroll, and every moved feature
+is reachable in at most one click.
+
+## 2. Signals in a drawer (depends on 1)
+
+Move the Signals feed off the homepage into a right-hand slide-out drawer.
+
+- Add a bell icon to the top bar with an unread-count badge.
+- Clicking it opens the drawer. Keep the existing Market / Internal tabs inside.
+- Add priority "high" | "normal" to each signal. Mark 1–2 existing demo signals as high.
+- HIGH signals only: show a short Orion nudge bubble beside the orb
+  (e.g. "Elliott just filed on X. Want a brief?") with [Brief me] [Later].
+  It auto-dismisses after 8 seconds.
+- NORMAL signals arrive silently in the drawer and only raise the badge.
+- Slow the signal interval from 9 s to about 25 s.
+
+Acceptance: no feed on the homepage, and only high-priority signals trigger a nudge.
+
+## 3. Sound: important events only
+
+Replace the current signal ping with a restrained notification system.
+
+- Default state: MUTED. Add a speaker toggle in the top bar. Keep the state for the session.
+- Never play sound for normal signals.
+- Play a sound ONLY for important events:
+  (a) an agent run has completed,
+  (b) an item needs immediate human approval,
+  (c) a high-priority signal.
+- Play only while the page is visible and focused (check document.visibilityState).
+  It must never beep when the browser is minimized or in a background tab.
+- Throttle: at most one sound per 45 seconds, even if events arrive in a burst.
+- Sound is a single soft chime under 300 ms at low volume (Web Audio API).
+- Create the AudioContext only after the first user click, so nothing plays on page load.
+- Show a visual cue (badge or toast) for every event regardless of sound.
+
+Acceptance: silent by default, silent when minimized, one chime per burst when unmuted.
+
+## 4. A dedicated window for each agent (fixes the Activism load failure)
+
+Some agents (Activism confirmed) fail to load because they depend on the separate file
+"BankerOne_2050_Engine_B4.html". Remove that dependency completely.
+No fetch, iframe or link to any other file may remain.
+
+Build the agent experience inside this file. For EVERY existing agent, open a modal
+using ONE shared template with a five-stage horizontal stepper:
+1. Input — what triggered the agent (signal, task, voice).
+2. Plan — checklist of the steps Orion will take. [Run] [Edit plan]
+3. Live execution — steps tick off with short status text and sources used
+   (e.g. "Reading Q3 filing…"). Simulated 1–2 s per step.
+4. Review & approve — the draft, with [Approve] [Request changes] [Discard].
+   Nothing is "sent" before approval.
+5. Output — the deliverable with [Save to Workspace] [Export] [Resume later].
+
+Each agent gets its own name, icon and accent colour but the same layout.
+Reuse the existing save/discard-on-close and resume-from-workspace behaviour.
+Agent content must be clearly labelled demo data.
+
+Acceptance: open every agent one by one (especially Activism) with no console errors
+or missing-file errors. All five stages work, and a saved draft resumes from workspace.
+
+## 5. Less motion (performance on VDI)
+
+Reduce competing animation so the demo runs smoothly on a slow VDI.
+
+- Keep the intro animation and the Orion orb idle animation.
+- Lightning effect: only on the intro and when Orion starts an agent run.
+- Shimmer: loading states only, never continuous.
+- SLA badges: pulse only when overdue.
+- Background: static or a very slow cycle (60 s+). Pause it, and all non-essential
+  animation, while any agent window, drawer or panel is open or the tab is hidden.
+- Respect prefers-reduced-motion.
+
+Acceptance: with nothing clicked, only the orb visibly moves.
+
+## 6. Polish
+
+- Body text 13–14px, card titles 15–16px, KPI numbers 22px+. Nothing important under 12px.
+- Remove "2050" from the page title, intro screen and visible labels.
+- Fix garbled characters (·, ×, curly quotes, dashes).
+- Show each number once on the homepage (remove duplicated stats).
+
+## 7. Avatar switcher (optional, not discussed in the thread, so confirm on the call)
+
+Add a top-bar toggle "Orion (AI)" | "Me (human)".
+Orion mode: the orb presents. Human mode: show the user's initials, and frame the
+greeting and briefing in first person from the banker's view. Same flows in both.
+Animate the switch (orb morphs to avatar) and remember it for the session.
+Human avatar name and look: leave a placeholder.
+
+## Notes
+
+- Apply these to the merged version, not `BankerOne_2050_B4_LiquidGlass.html`.
+- Prompt 3 changed the most. Sound is limited to completed agents, approvals and high-priority signals, and never plays when the page is hidden or minimized.
+- Prompt 4 names the Activism failure and requires no external file dependency.
+- Rushabh's 2-pager pitch deck is a content item, not a UI prompt, so it is not included.
